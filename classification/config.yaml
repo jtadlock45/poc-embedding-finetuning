@@ -1,0 +1,27 @@
+dataset:
+  type: "huggingface"      # "huggingface" or "csv"
+  name: "ag_news"           # Hugging Face dataset name
+  file_path: "data.csv"     # Local CSV path
+  text_column: "text"
+  label_column: "label"
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  num_classes: 4
+
+model:
+  name: "sentence-transformers/all-MiniLM-L6-v2"
+  freeze_embedding: false
+  save_path: "saved_model"
+
+training:
+  num_epochs: 1
+  batch_size: 32
+  max_length: 128
+  lr_embedding: 2e-5
+  lr_classifier: 1e-3
+  loss_fn: "LabelSmoothing"   # CrossEntropyLoss, LabelSmoothing, BCEWithLogits, FocalLoss
+  device: "auto"
+  log_interval: 50              # steps per batch log
+  metrics: ["accuracy", "f1", "precision", "recall"]
+

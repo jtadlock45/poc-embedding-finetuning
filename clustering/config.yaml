@@ -1,0 +1,52 @@
+# =========================
+# General Experiment Config
+# =========================
+experiment_name: "embedding_clustering"
+output_dir: "./logs"          # root directory for logs
+base_model: "sentence-transformers/all-MiniLM-L6-v2"  # pretrained embedding model
+output_model_path: "finetuned_model"  # folder name under output_dir to save trained model
+
+# =========================
+# Dataset Config
+# =========================
+dataset:
+  type: "csv"                 # options: [csv, huggingface]
+  path: "./data/corpus.csv"   # path to CSV file or HF dataset name
+  text_column: "text"         # column containing text
+  split:
+    train: 0.8
+    valid: 0.1
+    test: 0.1
+
+# =========================
+# Training Config
+# =========================
+training:
+  batch_size: 64
+  epochs: 3
+  learning_rate: 2e-5
+  warmup_steps: 100
+  max_seq_length: 128
+  eval_per_epoch: true        # compute silhouette score after each epoch
+
+# =========================
+# Loss Function Config
+# =========================
+loss:
+  type: "multiple_negatives_ranking" 
+  # options:
+  #   - multiple_negatives_ranking
+  #   - contrastive
+  #   - triplet
+  #   - info_nce
+
+# =========================
+# Metrics Config
+# =========================
+metrics:
+  calculate: true
+  metrics_list:
+    - silhouette
+    - davies_bouldin
+    - calinski_harabasz
+    - elbow # optional for visualization

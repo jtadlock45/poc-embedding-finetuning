@@ -1,0 +1,50 @@
+# config.yaml
+
+# Model
+model:
+  name: sentence-transformers/all-MiniLM-L6-v2  # Changeable
+
+# Dataset
+dataset:
+  type: csv  # csv or huggingface
+  path: data/train.csv  # path to CSV or HF dataset name
+  query_column: query
+  positives_column: pos
+  negatives_column: neg
+  delimiter: ","  # only for CSV
+  split:
+    train: 0.8
+    valid: 0.1
+    test: 0.1
+  max_seq_length: 256
+
+# Training
+training:
+  epochs: 3
+  batch_size: 32
+  lr: 2e-5
+  warmup_steps: 500
+  output_dir: outputs/finetuned-model
+  save_steps: 1000
+  use_amp: true
+
+# Loss
+loss:
+  type: triplet  # triplet, margin, multiple_negatives_ranking
+
+# Logging
+logging:
+  log_dir: "logs/train"
+  log_interval: 100
+  use_wandb: false
+
+# Metrics
+metrics:
+  compute: ["cosine_similarity", "recall_at_k", "ndcg", "precision_at_k", "mrr"]
+  recall_k: [1, 5, 10]
+
+
+evaluation:
+  base_model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  finetuned_model_path: "outputs/finetuned-model"
+  save_dir: "logs/evaluation"
